@@ -49,5 +49,6 @@ What I suggest you, is to filter the logs for `passkit` keyword and *then* open 
 
 Logs will be presented in the following way: App that tried to open the Pass, followed by a message and, if available, an error. Usually, the errors are very clear to debug what's going on.
 
+___
 
 Do you still have problems or not understanding something? Feel free to open an issue topic, and I and the community will be happy to help you! 😉
