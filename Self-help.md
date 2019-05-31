@@ -2,8 +2,8 @@ So, if you are here, you got a problem (don't you say?).
 
 There are two ways you can try to resolve your problems. One if you are not under macOS.
 
-- [App Debugging](#App_Debugging)
-- [Using Console (Mac-only)](#Using_Console_(Mac-only))
+- [App Debugging](#app-debugging)
+- [Through Console (Mac-only)](#through-console-mac-only)
 
 ___
 
