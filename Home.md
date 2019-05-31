@@ -1,6 +1,7 @@
 # Welcome to Wiki!
 
 Dear user,
+
 this wiki has been mainly created to help people like you, that are looking for help in creating their Apple Wallet Passes.
 Even if using this package is very easy, Apple documentation is not only not updated but also sometimes a bit vague and might be confusing, especially if it is the first time you are looking at it.
 
