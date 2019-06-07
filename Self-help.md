@@ -9,7 +9,7 @@ ___
 
 ### App Debugging
 
-As described in the [/alexandercerutti/passkit-generator/API.md](API documentation), in many issue topics and probably somewhere else, a DEBUG system has been included into Passkit-generator to avoid logging unwanted error messages that will not block Pass creation execution flow.
+As described in the [API documentation](https://github.com/alexandercerutti/passkit-generator/API.md), in many issue topics and probably somewhere else, a DEBUG system has been included into Passkit-generator to avoid logging unwanted error messages that will not block Pass creation execution flow.
 
 The debug system used is [VisionMedia's Debug](https://github.com/visionmedia/debug) (Wow, such fantasy!) and it makes available in its documentation, different ways to allow logging. The instructions are per-console type. So you'll have instructions for DOS, Powershell, and Bash consoles. Debugging is enabled through setting the environmental variable `DEBUG`.
 
