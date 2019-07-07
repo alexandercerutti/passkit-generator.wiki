@@ -46,7 +46,6 @@ ___
 You'll be still able to edit your Fields as arrays as before.
 Also, passing `null` to many methods, will reset their value. Please refer to documentation to see all the supported methods.
 
-	<br>
 	**Example**:
 
 	If your model has already `locations` in it, but you want to remove some of them, you'll be able to do something like this.
