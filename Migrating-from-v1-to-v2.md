@@ -92,7 +92,7 @@ ___
 
 ### New methods and changes
 
-- `relevancy()` method has been splitted up. while `maxDistance` property has been added to overrides, `beacons`, `locations` and `relevantDate` now have their own functions to be set and validated.
+- `relevancy()` method has been splitted up. While `maxDistance` property has been added to overrides, `beacons`, `locations` and `relevantDate` now have their own functions to be set and validated.
 Also, there is no more need to specify the format of the date for `relevantDate`, as now only Date native object is accepted.
 
 	**Example**:
@@ -128,9 +128,9 @@ ___
 
 ### Barcodes
 
-For the introduction of `.props`, there was anymore need for the special return type of `barcode`.
+For the introduction of `.props`, there is not anymore need for the special return type of `barcode`.
 
-Therefore, it does not return anymore the `length` property and `backward` and `autocomplete` methods but only the current instance of Pass.
+Therefore, it does not return anymore the `length` property. Also `backward` and `autocomplete` methods have been removed as returned members.
 
 `barcode` method has been now renamed to `barcodes` and `backward` to `barcode`.
 Also, `barcodes` now won't set `barcode` in pass.json anymore.
@@ -146,7 +146,7 @@ The autocomplete method has been removed. Instead, `barcodes` now will automatic
 
 ```typescript
 .barcodes("your-pass-message");
-.barcodes({ ... }, { ... }, { ... }, ...)
+.barcodes({ ... }, { ... }, { ... }, ...);
 ```
 
 `barcode` method, as `backward`, will accept a format to pick from barcodes. Therefore, to use it, barcodes must be already been set.
