@@ -159,6 +159,26 @@ pass
 
 ___
 
+### Loading contents
+
+In v1.x, a method `.load` was available to download the contents directly from passkit-generator.
+In v2.x this method **has been removed** for different reasons:
+
+- It shouldn't be role of `passkit-generator` to download the contents
+- Keeping a dependency only to download the contents from a package is very bad as users might have a different dependency to download contents from the web and this would mean to increase the weight of the package itself and whole implementer project's weight.
+- Therefore, anyone should be able to decide whether to include a dependency or not to download contents.
+
+Downloading contents must now be done before creating the pass instance.
+As downloading contents usually returns a Buffer, to avoid forcing the usage of `createPass` in "bundle-mode" (instead of model-mode), another parameter called `additionalBuffers` has been added to `createPass` as second argument. It is an object in the following format, that will specify new files to be added to the resulting .zip file. `additionalBundle`s have a higher priority on model/bundle files.
+
+```typescript
+{
+    "it.lproj/background.png": Buffer< ... >,
+    "thumbnail@3x.png": Buffer< ... >
+}
+```
+
+___
 
 Hope you are enjoying this new version.
 Again, any contribution is welcome!
