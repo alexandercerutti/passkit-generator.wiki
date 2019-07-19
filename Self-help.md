@@ -17,19 +17,19 @@ The debug system used is [VisionMedia's Debug](https://github.com/visionmedia/de
 
 If you are developing on macOS, Linux or WSL, you can set it as follows:
 
-If you start you app like:
+If you usually start your app like this
 
 ```sh
 $ node app.js
 ```
 
-You'll have to start it like:
+instead, you'll have to start it like this
 
 ```sh
-$ DEBUG=*
+$ DEBUG=* node app.js
 ```
 
-Please note that a lot of packages use Debug for this purpose. Therefore it might occour to see a lot of logs (are you using Express.js? Prepare yourself).
+Please note that a lot of packages use Debug for this purpose. Therefore it might occur to see a lot of logs (are you using Express.js? Prepare yourself).
 
 ##### Windows
 
