@@ -18,4 +18,4 @@ Alexander and the community.
 ___
 
 <sup>1</sup> Sadly the guides they created about passes, belong to the Apple Documentation Archive. So, I guess they won't be updated anymore.
-Another documentation has been created by Apple to attempt explaining Passes, WebServer endpoints and so on, but in my opinion it lacks of a lot of details and it might not have been created to fully replace what has been inserted inside Documentation Archive. So, actually, an good and updated documentation is still missing. Should I create one? 😄
+Another documentation has been created by Apple to attempt explaining Passes, WebServer endpoints and so on, but in my opinion it lacks of a lot of details and it might not have been created to fully replace what has been inserted inside Documentation Archive. So, actually, a good and updated documentation is still missing. Should I create one? 😄
