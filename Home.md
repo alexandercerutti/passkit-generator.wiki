@@ -17,4 +17,5 @@ If you like it, please leave a star 🌟 on the project: they are really appreci
 Alexander and the community.
 ___
 
-<sup>1</sup> How the f**k is possible that Apple does not update anymore their docs or not create new ones if they put the older ones in the archive?! Apple, this is a message for you: you *suck* at documenting. Please, improve. Thank you.
+<sup>1</sup> Sadly the guides they created about passes, belong to the Apple Documentation Archive. So, I guess they won't be updated anymore.
+Another documentation has been created by Apple to attempt explaining Passes, WebServer endpoints and so on, but in my opinion it lacks of a lot of details and it might not have been created to fully replace what has been inserted inside Documentation Archive. So, actually, an good and updated documentation is still missing. Should I create one? 😄
