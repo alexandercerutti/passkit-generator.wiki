@@ -91,7 +91,7 @@ ___
 
 ### New methods and changes
 
-- `relevancy()` method has been splitted up. While `maxDistance` property has been added to overrides, `beacons`, `locations` and `relevantDate` now have their own functions to be set and validated.
+- `relevance()` method has been splitted up. While `maxDistance` property has been added to overrides, `beacons`, `locations` and `relevantDate` now have their own functions to be set and validated.
 Also, there is no more need to specify the format of the date for `relevantDate`, as now only Date native object is accepted.
 
 	**Example**:
