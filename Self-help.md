@@ -1,6 +1,6 @@
 So, if you are here, you got a problem (don't you say?).
 
-There are two ways you can try to resolve your problems. One if you are not under macOS.
+There are two ways you can try to resolve your problems.
 
 - [App Debugging](#app-debugging)
 - [Through Console (Mac-only)](#through-console-mac-only)
@@ -9,7 +9,9 @@ ___
 
 ### App Debugging
 
-As described in the [API documentation](https://github.com/alexandercerutti/passkit-generator/API.md), in many issue topics and probably somewhere else, a DEBUG system has been included into Passkit-generator to avoid logging unwanted error messages that will not block Pass creation execution flow.
+> If you are using passkit-generator version higher than 3.0.0, this way is not available.
+
+As described in the [API documentation](https://github.com/alexandercerutti/passkit-generator/blob/v2.0.0/API.md), in many issue topics and probably somewhere else, a DEBUG system has been included into Passkit-generator to avoid logging unwanted error messages that will not block Pass creation execution flow.
 
 The debug system used is [VisionMedia's Debug](https://github.com/visionmedia/debug) (Wow, such fantasy!) and it makes available in its documentation, different ways to allow logging. The instructions are per-console type. So you'll have instructions for DOS, Powershell, and Bash consoles. Debugging is enabled through setting the environmental variable `DEBUG`.
 
@@ -41,14 +43,14 @@ ___
 
 If you are on a Mac, you can debug you pass using this very powerful tool: `Console.app` (`/Applications/Utility/Console.app`). This is also a way Apple offers to debug passes. Here I'll guide you on how to use it easily.
 
-Console is very powerful as it is able to see the whole operative system logs and events, but also you iOS Devices ones.
-In fact, you can connect your iOS devices through USB cable and inspect them. For this wiki scope, we'll talk only about iPhones and iPods, as iPads do not support (yet?) Apple Wallet. Once connected, you'll be able to access iOS Devices' logs through the menu on the left.
+Console.app is a very powerful application, as it is able to see the whole operative system logs and events, but also those coming from your iOS Devices.
+In fact, you can connect your devices through a USB cable and inspect them. Once connected, you'll be able to access iOS Devices' logs through the menu on the left.
 
 Once opened, it will show you plenty of logs, so for sure you won't be able to see your pass logs.
-What I suggest you, is to filter the logs for `passkit` keyword and *then* open your pass.
+What I suggest you, is filtering the logs for `passkit` keyword and *only then* open your pass.
 
-Logs will be presented in the following way: App that tried to open the Pass, followed by a message and, if available, an error. Usually, the errors are very clear to debug what's going on.
+Logs will be presented in the following way: App that tried to open the Pass, followed by a message and, if available, an error. Usually, the errors are very clear to debug what's going on. Sometimes they might be more cryptic to understand and might be a signal of something very wrong happening. You can read [an issue #82's comment](https://github.com/alexandercerutti/passkit-generator/issues/82#issuecomment-934312677) as example.
 
 ___
 
-Do you still have problems or not understanding something? Feel free to open an issue topic, and I and the community will be happy to help you! 😉
+Do you still have problems or not understand something? Feel free to open an issue topic, and I and the community will be happy to help you! 😉
