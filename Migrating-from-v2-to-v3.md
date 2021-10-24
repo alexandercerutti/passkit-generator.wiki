@@ -73,7 +73,7 @@ For Typescript users (and lovers, like me), now the package exports a few types 
 
 ## Renamed and changed methods
 
-Some methods have been renamed to improve their role:
+Some methods have been renamed to improve their role. Also, from now on, **the methods won't return anymore the current pass instance, so chaining is not allowed anymore**.
 
 ```typescript
 .nfc() -> .setNFC();
@@ -127,16 +127,11 @@ This is a new concept that must be throught when using passkit-generator: when t
 
 ### .localize()
 
-// @TODO
+One of the biggest changes in passkit-generator is related to localization. If, in <2.0.8 you could add just a language without the need to add translations (to just select the languages to include), now this is automatic. In fact, a language is now added if a localized file is found among the buffers, in models, added through `.addBuffer` or if a translation is added
 
 ---
 
-### Goodbye, Debug + ### More throws for everyone
+### Goodbye, Debug
 
-// @TODO
-
----
-
-### Support for PKPasses
-
-// @TODO
+With the new version of passkit-generator, `debug` dependency has been removed for the introduction of more explicit messages. In fact, from now on (as said previously), methods won't return the current pass instance anymore. This happened due to the approach change: methods will, from now on, throw if something is wrong.
+Methods that accept an array of data, like `.setBarcodes`, `.setLocations`, `.setBeacons` and some operations on fields (primaryFields, secondaryFields, etc.) will log a warn in console for all the data that cannot pass successfully the validation and that, therefore, will be omitted.
