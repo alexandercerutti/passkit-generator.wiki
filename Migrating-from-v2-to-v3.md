@@ -1,21 +1,11 @@
-Notes:
-
-.generate() -> .getAsStream() + .getAsBuffer() + .getAsRaw()
-.localize() -> Translations required
-Removal of DEBUG dependency
-do-not-zip instead of yazl
-More throws for all
-Support for PKPasses
-
-
-I'm always happy when I can release a new major of passkit-generator because I know that every time I learn new things and bring my contribution to open-source community and bring value to those who are trusting passkit-generator to generate their passes. But this value, we must acknowledge, might come with pain. So, after 2 years, here we go again with another migration guide that will help you to transform your code and understand the biggest changes.
-For any doubt, feel free to open a topic in Discussions.
+I'm always happy when I can release a new major of passkit-generator because I know that every time I can learn new things, bring my contribution to open-source community and bring value to those who are trusting passkit-generator to generate their passes. But this value, we must acknowledge, might come with pain. So, after 2 years, here we go again with another migration guide that will help you to transform your code and understand the biggest changes.
+For any doubts, feel free to open a topic in Discussions.
 
 ---
 
 ## Factory vs Constructor, 0 - 1
 
-After several thoughts, it has been decided that a pass instance should have been *always* synchronous. Using the factory pattern wasn't suitable for this project. For this reason, we went back to a constructor-based approach.
+After several thoughts, I saw that a pass instance should have been *always* synchronous. Using the factory pattern wasn't suitable for this project. For this reason, we went back to a constructor-based approach.
 
 Also, `Pass` class has been renamed to `PKPass`, to conform better to Apple's naming.
 
@@ -99,7 +89,7 @@ Some methods have been renamed to improve their role:
 
 ### Barcodes
 
-Since `barcode` property is deprecated, the method `.barcode`, which allowed to select a fallback value among those set through `.barcodes()`, has been removed to encourage to moving to the usage of barcodes.
+Since `barcode` property is deprecated, the method `.barcode`, which allowed to select a fallback value among those set through `.barcodes()`, has been removed to encourage moving to the usage of barcodes.
 
 ### Void
 
@@ -108,9 +98,45 @@ Now, to create a voided pass, you can provide `voided` property when creating a 
 
 ### Generate
 
+`.generate()` was one of the most important methods. Yeah, well, it was the core one for exporting. But it had a limit: since the beginning, it always allowed export only a stream. Streams might not be suitable for any cases in which passkit-generator might get integrated (e.g. Cloud Functions).
 
+For this reason, `.generate()` was ditched in favor of three separated methods: `.getAsStream()`, `.getAsBuffer()` and a third, weirder one, `.getAsRaw()`.
 
-.generate() -> .getAsStream() + .getAsBuffer() + .getAsRaw()
+To accomplish a one-to-one transformation, we can apply the following diff:
 
+```diff
+- pass.generate()
++ pass.getAsStream()
+```
 
+A note must be expressed about how zip files are now created. Previously, in v2.0, we were using `yazl` as a dependency to create a zip file. This library locked us to use only streams and "hacks" to convert streams to buffers.
 
+From now on, we'll be using `do-not-zip`. This change comes with some compromises:
+
+- `do-not-zip` is buffer-based. From a buffer, we can easily create a stream;
+- `do-not-zip` has synchronous and direct API (create a zip when you need, without the need of creating first a zip container);
+- `do-not-zip` acts as a "buffers concatenator". This means that it does not apply compression on files, but just inlines them;
+
+I acknowledged that this lack of compression, might "hurt" someone. So, here comes in `.getAsRaw()`: it will allow you to get the final list of files in a "raw format", so an object with signature `{ [filePath: string]: Buffer }`. This way, if you are already using a different library for compressing things, you can still get a full-working pass structure and zip it on your own.
+
+#### Pass locking
+
+This is a new concept that must be throught when using passkit-generator: when the pass gets exported through one of the three methods above, it gets locked. So no new files and props will be accepted any longer. This means that you should export it only when you are ready for distributing it. You can always use `PKPass.from` to clone it... but I think you won't be in need to use it for this specific purpose. 😄
+
+---
+
+### .localize()
+
+// @TODO
+
+---
+
+### Goodbye, Debug + ### More throws for everyone
+
+// @TODO
+
+---
+
+### Support for PKPasses
+
+// @TODO
