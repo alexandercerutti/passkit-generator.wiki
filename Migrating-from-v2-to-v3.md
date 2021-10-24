@@ -98,7 +98,7 @@ Now, to create a voided pass, you can provide `voided` property when creating a 
 
 ### Generate
 
-`.generate()` was one of the most important methods. Yeah, well, it was the core one for exporting. But it had a limit: since the beginning, it always allowed export only a stream. Streams might not be suitable for any cases in which passkit-generator might get integrated (e.g. Cloud Functions).
+`.generate()` was one of the most important methods. Yeah, well, it was the core one for exporting. But it had a limit: since the beginning, it always allowed export only a stream. Streams might not be suitable for some cases in which passkit-generator might get integrated (e.g. Cloud Functions).
 
 For this reason, `.generate()` was ditched in favor of three separated methods: `.getAsStream()`, `.getAsBuffer()` and a third, weirder one, `.getAsRaw()`.
 
