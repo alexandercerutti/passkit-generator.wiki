@@ -68,7 +68,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
         # If you follow the passphrase way, you'll probably have to set a "-passin pass:<your-passphrase>"
         # in the next commands and, once done, set it to passkit-generator at key `signerKeyPassphrase`.
 
-	$ openssl genrsa -out <your-key-name>.key 2048
+        $ openssl genrsa -out <your-key-name>.key 2048
 	```
 
 6) Generate a CSR using your private key. Usually, the final file should have a `.csr` extension, but there is no difference: `.csr` is a ASN.1 Base64 encoded text. Therefore it can have any extension you want. You'll be prompted to insert a few information one per prompt. Continue reading.
