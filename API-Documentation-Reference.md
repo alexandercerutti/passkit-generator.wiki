@@ -53,7 +53,7 @@ PKPass extends an internal class `Bundle`, which gives it some props. Only the e
 
 ---
 
-### Creating a pass from a different source like...
+## Creating a pass from a different source like...
 
 ---
 
