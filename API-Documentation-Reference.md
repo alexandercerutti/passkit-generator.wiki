@@ -1,5 +1,3 @@
-# API Reference
-
 The flow of execution is really easy (once everything is set up):
 
 -   You get your data from somewhere
