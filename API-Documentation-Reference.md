@@ -107,7 +107,7 @@ function getCertificatesSomehow() {
 
 Pass another `PKPass` as the source of `PKPass.from` to make it clone every property and file in the source object (except manifest and signature).
 
-This is useful if you want to create a runtime template with your buffers and then use always it as base.
+This is useful if you want to create a runtime template with your buffers and then always use it as a base.
 
 **Example**:
 
@@ -181,8 +181,8 @@ This method allows later additions of files to your pass. It has no filters abou
 
 In these cases, `addBuffer` will perform additional checks and might not add the file as-is or at all.
 
--   `pass.json` will be parsed and merged with current props **only if not already availble**. Otherwise it gets ignored. In case of merging, it might overwrite props you set first, through constructor or methods;
--   personalization.json will be parsed, validated and then added (only if valid);
+-   `pass.json` will be parsed and merged with current props **only if not already available**. Otherwise, it gets ignored. In case of merging, it might overwrite props you set first, through constructor or methods;
+-   personalization.json will be parsed, validated, and then added (only if valid);
 -   `\<lang\>.lproj/pass.strings` will be parsed and, if valid, will be merged within the current translations;
 -   `manifest` will be ignored;
 -   `signature` will be ignored;
@@ -231,7 +231,7 @@ pass.localize(lang: string, translations: { [key: string]: string }): void;
 Use this method to add some translations.
 Existing translations will be merged with the newly added.
 
-Calling `.localize` is the same as calling `.addBuffer` for a `pass.strings` file, except parsing phase.
+Calling `.localize` is the same as calling `.addBuffer` for a `pass.strings` file, except for the parsing phase.
 Pass `null` to translations param to delete **everything** of a language (translations and files).
 
 Throws if pass is frozen due to a previous export, if the last is not a string or if no translations are provided.
@@ -514,9 +514,9 @@ Throws if pass is frozen due to a previous export or if parameter validation fai
 
 Personalization (or [Reward Enrollment](https://apple.co/2YkS12N) passes) is supported only if `personalization.json` is available and has it's a valid json file with valid (recognized) props, `personalizationLogo@XX.png` (where 'XX' => x2, x3) is available, and if NFC is setted.
 
-If these conditions are not met, the personalization will get removed from the output pass or not accepted as input file.
+If these conditions are not met, the personalization will get removed from the output pass or not be accepted as an input file.
 
-> _Notice_: **I had the possibility to test in no way this feature on any real pass 'cause Apple would never give me an encryptionKey for NFC. Also I don't have an NFC reader. If you need it and this won't work, feel free to contact me and we will investigate together 😄**
+> _Notice_: **There was no way I could test this feature on any real pass 'cause Apple would never give me an encryptionKey for NFC. Also, I don't have an NFC reader. If you need it and this won't work, feel free to contact me and we will investigate together 😄**
 
 <br><br>
 
@@ -649,7 +649,7 @@ Returns a frozen object containing all the files along with their buffers (with 
 
 The purpose of this stands in how zips are created. In passkit-generator v2.x.x, a different and asynchronous library was being used to create zips. Due to a worse API, it was replaced by do-not-zip, which acts more like a buffers concatenator instead of a compressor. This compromise improved the creation of zips by making zips generation synchronous, through a very-lightweight package, but with possibly incremented final archives size.
 
-For this reason, if the developer is already using a different zip library and is providing quite large files, better results in terms of pass weight might get obtained by manipulating the list of files provided by this method and feeding them to the already-available zip library.
+For this reason, if the developer is already using a different zip library and is providing quite large files, better results in terms of pass weight might be obtained by manipulating the list of files provided by this method and feeding them to the already-available zip library.
 
 **Examples**:
 
@@ -734,7 +734,7 @@ pass.type !== undefined;
 
 **Description**:
 
-Provides a later way to specify a pass type. The availability of this setter, allows developers to create a PKPass without the need to have or create a pass.json first and provide it as file or provide a generic one.
+Provides a later way to specify a pass type. The availability of this setter allows developers to create a PKPass without the need to have or create a pass.json first and provide it as a file or provide a generic one.
 
 Please note that using this setter will reset all your fields (primaryFields, secondaryFields, ...) and transitType, as they are strictly linked to the type.
 
