@@ -1,11 +1,11 @@
-I'm always happy when I can release a new major of passkit-generator because I know that every time I can learn new things, bring my contribution to open-source community and bring value to those who are trusting passkit-generator to generate their passes. But this value, we must acknowledge, might come with pain. So, after 2 years, here we go again with another migration guide that will help you to transform your code and understand the biggest changes.
+I'm always happy when I can release a new major version of passkit-generator because I know that every time I can learn new things, bring my contribution to open-source community and bring value to those who are trusting passkit-generator to generate their passes. But this value, we must acknowledge, might come with pain. So, after 2 years, here we go again with another migration guide that will help you to transform your code and understand the biggest changes.
 For any doubts, feel free to open a topic in Discussions.
 
 ---
 
 ## Factory vs Constructor, 0 - 1
 
-After several thoughts, I saw that a pass instance should have been *always* synchronous. Using the factory pattern wasn't suitable for this project. For this reason, we went back to a constructor-based approach.
+After several thoughts, I saw that a pass instance should have *always* been synchronous. Using the factory pattern wasn't suitable for this project. For this reason, we went back to a constructor-based approach.
 
 Also, `Pass` class has been renamed to `PKPass`, to conform better to Apple's naming.
 
@@ -24,7 +24,7 @@ _Overrides_, in terms of naming, also have been renamed to a more generic _props
 + );
 ```
 
-Of course, changing such an interface change would have left us without the possibility to directly read a model from the File System. So, I decided to seize the opportunity and create a "shared" _static_ method `PKPass.from` to import a pass from an _external source_.
+Of course, redesigning such an interface would have left us without the possibility to directly read a model from the File System. So, I decided to seize the opportunity and create a "shared" _static_ method `PKPass.from` to import a pass from an _external source_.
 
 These "external sources" at the time of writing, are two:
 
@@ -73,7 +73,7 @@ For Typescript users (and lovers, like me), now the package exports a few types 
 
 ## Renamed and changed methods
 
-Some methods have been renamed to improve their role. Also, from now on, **the methods won't return anymore the current pass instance, so chaining is not allowed anymore**.
+Some methods have been renamed to improve their role. Also, from now on, **methods chaining is not allowed, due to methods not returning the current pass instance anymore**.
 
 ```typescript
 .nfc() -> .setNFC();
@@ -121,17 +121,19 @@ I acknowledged that this lack of compression, might "hurt" someone. So, here com
 
 #### Pass locking
 
-This is a new concept that must be throught when using passkit-generator: when the pass gets exported through one of the three methods above, it gets locked. So no new files and props will be accepted any longer. This means that you should export it only when you are ready for distributing it. You can always use `PKPass.from` to clone it... but I think you won't be in need to use it for this specific purpose. 😄
+This is a new concept that must be thought to when using passkit-generator: when the pass gets exported through one of the three methods above, it gets locked. So no new files and props will be accepted any longer. This means that you should export it only when you are ready for distributing it. You can always use `PKPass.from` to clone it... but I think you won't be in need to use it for this specific purpose. 😄
 
 ---
 
 ## .localize()
 
-One of the biggest changes in passkit-generator is related to localization. If, in <2.0.8 you could add just a language without the need to add translations (to just select the languages to include), now this is automatic. In fact, a language is now added if a localized file is found among the buffers, in models, added through `.addBuffer` or if a translation is added
+One of the biggest changes in passkit-generator is related to localization. In v2.0.8 and previous, languages could have been selected (among those available) and added without the need of setting translations through this method. This process has now been expanded to allow languages to be added when a localized file is found among buffers, in models, passed to `.addBuffer` or if a translation is added.
+
+For this reason, setting translations is now required... if your intention is not to delete everything by passing null.
 
 ---
 
 ## Goodbye, Debug
 
 With the new version of passkit-generator, `debug` dependency has been removed for the introduction of more explicit messages. In fact, from now on (as said previously), methods won't return the current pass instance anymore. This happened due to the approach change: methods will, from now on, throw if something is wrong.
-Methods that accept an array of data, like `.setBarcodes`, `.setLocations`, `.setBeacons` and some operations on fields (primaryFields, secondaryFields, etc.) will log a warn in console for all the data that cannot pass successfully the validation and that, therefore, will be omitted.
+Methods that accept an array of data, like `.setBarcodes`, `.setLocations`, `.setBeacons` and some operations on fields (primaryFields, secondaryFields, etc.) will log a warning in the console for all the data that cannot pass successfully the validation and that, therefore, will be omitted.
