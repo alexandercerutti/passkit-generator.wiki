@@ -37,7 +37,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through `Keychain Access.app`, you can follow [this guide created by Apple](https://help.apple.com/developer-account/#/devbfa00fef7) about the topic.
 Once done, you'll be able to download a certificate like `pass.cer`.
 
-6) Once downloaded the certificate in `.cer` format, open the downloaded certificate in macOS Keychain Access. Go in "Certificates" on left and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
+6) Once downloaded the certificate in `.cer` format, open the downloaded certificate in macOS Keychain Access. Go in "Certificates" on the left and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
 7) Open terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. First row assumes you didn't create the folder yet.
 
@@ -83,7 +83,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 	$ openssl req -new -key <your-key-name>.key -out request.certSigningRequest
 	```
 
-	In the required informations, you'll have to insert Apple CA's informations, like below (those among \*\*asterisks\*\*). If none, press Enter to skip. After the email address, you won't need any further informations. So press Enter until you won't finish.
+	In the required information, you'll have to insert Apple CA's information, like below (those among \*\*asterisks\*\*). If none, press Enter to skip. After the email address, you won't need any further information. So press Enter until you won't finish.
 
 	    Country Name (2 letter code) [AU]: **US**
 	    State or Province Name [Some-State]: **United States**
