@@ -725,6 +725,19 @@ Throws if pass is frozen due to a previous export or if schema validation on pro
 
 ---
 
+#### .languages (getter only)
+
+```typescript
+pass.languages
+```
+
+**Description**:
+
+Provides a way to get currently added languages from the different possible ways.
+It returns a new array made of languages keys (like `["en", "it"]`).
+
+---
+
 #### .type (setter + getter)
 
 ```typescript
@@ -759,7 +772,7 @@ console.log("Pass type is", pass.type); // "Pass type is storeCard"
 #### .mimeType (getter only) - Inherited from Bundle
 
 ```typescript
-const passMIME = pass.mimeType;
+pass.mimeType;
 ```
 
 **Description**:
