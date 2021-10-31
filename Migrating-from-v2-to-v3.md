@@ -75,7 +75,7 @@ For Typescript users (and lovers, like me), now the package exports a few types 
 
 Previously, we were accepting certificates paths that passkit-generator was going to read or their contents. Since many passkit-generator usages might imply the setup of an APNS server, certificates might be already available on runtime. For Cloud Functions, they are stored in the secrets manager for the used service. For this reason, certificates can now be only the content itself or a Buffer of the content. If you were reading them from the file system, you'll need to read them manually first. Otherwise, you'll be able to read them whenever you want and set them later through the `.certificates` setter.
 
-Also, the keys structure changed a bit: signerKey is now a string or a Buffer and a new optional key `signerKeyPassphrase` got added.
+Also, the keys structure changed a bit: `signerKey` accepts now only a `string` (content) or a `Buffer`. A new optional key `signerKeyPassphrase` got added.
 
 ```diff
 -{
