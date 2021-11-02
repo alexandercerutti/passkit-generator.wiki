@@ -61,7 +61,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 ---
 
-5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. Save this private key for future usages.
+5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. **This will be your signerKey**.
 
 	```sh
         # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
@@ -101,22 +101,19 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 7) Take the generated file `request.certSigningRequest` and upload it to the provisioning portal at step 4. Once processed, you'll be able to download a certificate like `pass.cer`
 
-8) Once downloaded the certificate, you'll have to convert it to `.pem` (from a DER encoded to PEM Base64 encoded). Save the result somewhere safe. You'll be using it in your application.
+8) Once downloaded the certificate, you'll have to convert it to `.pem` (from a DER encoded to PEM Base64 encoded). Save the result somewhere safe. You'll be using it in your application as `signerCert`.
 
 	```sh
 	# .cer to .pem
 	$ openssl x509 -inform DER -outform PEM -in <cert name>.cer -out signerCert.pem
 	```
 
-9) Convert the private key you generated at the beginning from `.key` to a `.pem` base64 and save it somewhere safe. You'll be using it in your application.
+9) Take the WWDR Certificate you downloaded earlier and convert it to a `.pem` base64 by repeating step 8. You'll be using it in your application for the key `wwdr`. Save the result somewhere safe (like... Over the rainbow? 🌈)
 
 	```sh
-	# .key to .pem
-	$ openssl rsa -in <your-key-name>.key -outform PEM -out signerKey.pem
+	# .cer to .pem
+	$ openssl x509 -inform DER -outform PEM -in <cert name>.cer -out wwdr.pem
 	```
-
-10) Take the WWDR Certificate you downloaded earlier and repeat step 9. Export it as `.pem` and save it somewhere awesome (like... Over The Rainbow? 🌈)
-
 ---
 
 And you are done. 🎉 Now get back and try to create your first pass!
