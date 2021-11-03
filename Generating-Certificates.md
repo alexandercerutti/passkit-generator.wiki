@@ -14,9 +14,11 @@ To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it
 
 To generate successfully a Pass, we'll need to obtain three elements:
 
-- WWDR (Apple WorldWide Developer Relations) Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
 - Signer Certificate (Developer)
 - Signer Certificate Key (Developer)
+- WWDR (Apple WorldWide Developer Relations) G1 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
+
+> Please note that Apple Wallet allows and requires WWDR G1 Certificate and **is not compatible with others**. See below, after instructions, for more.
 
 ## Ready? Set? Steps!
 
@@ -114,6 +116,38 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 	# .cer to .pem
 	$ openssl x509 -inform DER -outform PEM -in <cert name>.cer -out wwdr.pem
 	```
+---
+
+## Understanding more about certificates
+
+As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error:
+
+> Invalid data error reading pass. The passTypeIdentifier or teamIdentifier provided may not match your certificate, or the certificate trust chain could not be verified
+
+Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly, we can proceed to analyze the concept of `certificate trust chain`.
+
+When Apple issues the certificate (signerCert) following the upload of a Certificate Signing Request, the Certificate Authority (CA) that issues the certificate, has a specific key identifier.
+
+So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 match the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
+
+![](https://user-images.githubusercontent.com/5442545/140208865-75dae9d5-a690-4cef-b438-133ec4c6cb29.png)
+
+> Please note that there's nothing that can confirm this: this is a work made upon observation and no Apple Documentation is available about this.
+
+You can analyze the certificates by running this command:
+
+```sh
+# for PEM certificates
+$ openssl x509 -inform PEM -in <certificate>.pem -noout -text
+
+# for CER certificates
+$ openssl x509 -inform DER -in <certificate>.cer -noout -text
+```
+
+### Since the supported WWDR certificate is only one, why not hardcoding inside passkit-generator?
+
+I always refused to hardcode one certificate inside the package because that would mean that, once it will expire (right now, the next expiration will happen on 07 Feb 2023) I'll be forced to release a new major version (yes, that would be a breaking change) just to update a certificate. WWDR certificates handling is not in the scope of passkit-generator but in Apple's. If one day, this package won't be actively maintained anymore, a hardcoded and expired certificate might make the whole package wasted or make it difficult to interact with, because (since the certificate would be inside the node_modules folder) developers might not be able to replace it when installing. That would lead to uncontrolled forks, that might not have such amount of information about certificates and so on. Hope you understand my point of view.
+
 ---
 
 And you are done. 🎉 Now get back and try to create your first pass!
