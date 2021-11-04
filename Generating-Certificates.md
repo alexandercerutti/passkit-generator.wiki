@@ -4,7 +4,7 @@ So, here I'll try to concentrate all my knowledge about generating certificates 
 
 ## Prerequisites
 
-To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose below. Install it before going on.
+To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose later in this document. Install it before going on.
 
 > Please note that using OpenSSL under Windows might require you additional configuration steps for certain actions.
 
