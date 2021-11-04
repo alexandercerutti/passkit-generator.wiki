@@ -6,9 +6,9 @@ So, here I'll try to concentrate all my knowledge about generating certificates 
 
 To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose below. Install it before going on.
 
-> Please note that using OpenSSL under Windows, might require you additional configuration steps for certain actions.
+> Please note that using OpenSSL under Windows might require you additional configuration steps for certain actions.
 
-**Optional**: create a folder `cert` to contain all the data we are going to generate / download.
+**Optional**: create a folder `cert` to contain all the data we are going to generate/download.
 
 ### Completely understanding the goal
 
@@ -36,12 +36,12 @@ To generate successfully a Pass, we'll need to obtain three elements:
 
 ---
 
-5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through `Keychain Access.app`, you can follow [this guide created by Apple](https://help.apple.com/developer-account/#/devbfa00fef7) about the topic.
+5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through the `Keychain Access.app`, you can follow [this guide created by Apple](https://help.apple.com/developer-account/#/devbfa00fef7) about the topic.
 Once done, you'll be able to download a certificate like `pass.cer`.
 
 6) Once downloaded the certificate in `.cer` format, open the downloaded certificate in macOS Keychain Access. Go in "Certificates" on the left and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
-7) Open terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. First row assumes you didn't create the folder yet.
+7) Open terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you didn't create the folder yet.
 
     ```sh
     # Creating and changing dir
@@ -103,7 +103,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 7) Take the generated file `request.certSigningRequest` and upload it to the provisioning portal at step 4. Once processed, you'll be able to download a certificate like `pass.cer`
 
-8) Once downloaded the certificate, you'll have to convert it to `.pem` (from a DER encoded to PEM Base64 encoded). Save the result somewhere safe. You'll be using it in your application as `signerCert`.
+8) Once downloaded the certificate, you'll have to convert it to `.pem` (from a DER-encoded to PEM Base64 encoded). Save the result somewhere safe. You'll be using it in your application as `signerCert`.
 
 	```sh
 	# .cer to .pem
@@ -144,9 +144,13 @@ $ openssl x509 -inform PEM -in <certificate>.pem -noout -text
 $ openssl x509 -inform DER -in <certificate>.cer -noout -text
 ```
 
-### Since the supported WWDR certificate is only one, why not hardcoding inside passkit-generator?
+By running these two commands on G2 and G6, you'll also be able to see that those use an ECDSA Algorithm with, respectively, SHA-256 and SHA-384, so they are not compatible at all with Wallet.
 
-I always refused to hardcode one certificate inside the package because that would mean that, once it will expire (right now, the next expiration will happen on 07 Feb 2023) I'll be forced to release a new major version (yes, that would be a breaking change) just to update a certificate. WWDR certificates handling is not in the scope of passkit-generator but in Apple's. If one day, this package won't be actively maintained anymore, a hardcoded and expired certificate might make the whole package wasted or make it difficult to interact with, because (since the certificate would be inside the node_modules folder) developers might not be able to replace it when installing. That would lead to uncontrolled forks, that might not have such amount of information about certificates and so on. Hope you understand my point of view.
+### Since the supported WWDR certificate is only one, why not hardcoding it inside passkit-generator?
+
+Since v2, passkit-generator is attempted to be kept out of out-of-scope things, like files downloading for example. Certificates handling (except for reading) is _definitely_ out of scope. Also, hardcoding the WWDR certificate, would mean that each WWDR certificate expiration or invalidation would correspond to a forced release of a major version of passkit-generator, even without an API change. The best case is the natural expiration, which should happen on 07 Feb 2023 - then nothing else because each WWDR Certificate _should_ last about 10 years.
+
+Try to imagine, one day (like in a year or in 10 years), in which I won't maintain this package actively anymore: an expired certificate might mean that this package might become wasted and all the knowledge in the wiki with it, due to forks. I definitely don't want this all to get wasted. I hope you'll understand my point of view.
 
 ---
 
