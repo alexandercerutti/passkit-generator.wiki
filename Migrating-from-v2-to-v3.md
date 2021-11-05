@@ -37,7 +37,7 @@ These "external sources" at the time of writing, are two:
 -   certificates: { ... },
 -   overrides: { ... }
 - });
-+ PKPass.from({
++ await PKPass.from({
 +   model: "path/to/your/model/fs.pass",
 +   certificates: { ... }
 + }, { <additional props> });
@@ -47,7 +47,7 @@ The introduction of `PKPass.from` allowed us also to ditch AbstractModels in fav
 
 ```diff
 - const pass = await createPass(aPreviouslyCreatedAbstractModel, { <additional buffers> }, { <additional missing data> });
-+ const pass = PKPass.from(
++ const pass = await PKPass.from(
 +   new PKPass(
 +     { <base buffers> },
 +     { <base certificates> },
