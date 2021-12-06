@@ -11,6 +11,10 @@ ___
 
 > If you are using passkit-generator version higher than 3.0.0, this way is not available.
 
+<details>
+<summary>Open guide</summary>
+<p>
+
 As described in the [API documentation](https://github.com/alexandercerutti/passkit-generator/blob/v2.0.0/API.md), in many issue topics and probably somewhere else, a DEBUG system has been included into Passkit-generator to avoid logging unwanted error messages that will not block Pass creation execution flow.
 
 The debug system used is [VisionMedia's Debug](https://github.com/visionmedia/debug) (Wow, such fantasy!) and it makes available in its documentation, different ways to allow logging. The instructions are per-console type. So you'll have instructions for DOS, Powershell, and Bash consoles. Debugging is enabled through setting the environmental variable `DEBUG`.
@@ -36,6 +40,9 @@ Please note that a lot of packages use Debug for this purpose. Therefore it migh
 ##### Windows
 
 If you are developing on Windows, please look at the [official documentation for Windows](https://github.com/visionmedia/debug#windows-command-prompt-notes) at Debug. It will show you how to enable it.
+
+</p>
+</details>
 
 ___
 
