@@ -9,7 +9,7 @@ ___
 
 ### App Debugging
 
-> If you are using passkit-generator version higher than 3.0.0, this way is not available.
+> If you are using passkit-generator version higher than or equal to 3.0.0, this way is not available.
 
 <details>
 <summary>Open guide</summary>
