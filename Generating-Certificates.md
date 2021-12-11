@@ -152,7 +152,7 @@ Since v2, passkit-generator is attempted to be kept out of out-of-scope things, 
 
 Try to imagine, one day (like in a year or in 10 years), in which I won't maintain this package actively anymore: an expired certificate might mean that this package might become wasted and all the knowledge in the wiki with it, due to forks. I definitely don't want this all to get wasted. I hope you'll understand my point of view.
 
-### Do I really need passkit-generator to create Apple Wallet passes?
+## Do I really need passkit-generator to create Apple Wallet passes?
 
 Of course, not! Passkit-generator is just a library to aims to make it easier to generate them.
 
