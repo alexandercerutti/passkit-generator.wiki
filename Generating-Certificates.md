@@ -158,15 +158,15 @@ The generic flow is the following:
 
 1) Fill all the data in `pass.json`, along with your signing information (like `passTypeIdentifier` and `teamIdentifier`)
 2) Add all the needed assets for your pass type in your model
-3) Generate all the SHA-1 string for each of your files and add them in a new file `manifest.json`, in an object with file's path (like `en.lproj/thumbnail.png`) as key and SHA-1 as value. This can be done through the following command:
+3) Generate the SHA-1 string for each of your files and add them in a new file `manifest.json`, in an object with the file's path (like `en.lproj/thumbnail.png`) as key and SHA-1 as value. This can be done through the following command:
 
     ```sh
     $ openssl sha1 pass.json
-    # Output: SHA1(pass.json)= 827ddc06b176aa61f22e8773b7360854e3758b8a
+    # Output like: SHA1(pass.json)= 827ddc06b176aa61f22e8773b7360854e3758b8a
     # You care of just the second part
     ```
 
-    To make it easy, I've created a bash script that automatically creates manifest.json file with a valid json in it, by finding all the files (also in all sub directories), calculating the SHA-1 output like above, extracting the file path and the SHA-1 and adding final quotes at the end (and removing just the last one, for sake of simplicity).
+    To make it easy, I've created a bash script that automatically creates manifest.json file with a valid JSON in it, by finding all the files (also in all subdirectories), calculating the SHA-1 output like above, extracting the file path and the SHA-1, and adding the final comma at the end of each line (and removing just the last one).
 
     ```sh
     $ echo "{$(RESULT=""; for i in $(find . -type f); do RESULT+=$(openssl sha1 $i | sed -nE 's/SHA1\(.\/([a-z0-9.\/@]+)\)=\s+([a-zA-Z0-9]*)/\t\t"\1":"\2",/p'); done; echo $RESULT | sed -nE 's/(.*),/\1/p')}" >> manifest.json
@@ -178,7 +178,7 @@ The generic flow is the following:
     $ openssl smime -binary -sign -certfile WWDR.pem -signer signerCert.pem -inkey signerKey.pem -in manifest.json -out signature -outform DER -passin pass:<signerKey passphrase>
     ```
 
-5) Take all your files, along with `signature` and zip them all. Rename the `.zip` file to `.pkpass`. Serve cold with the correct mimeType (`application/vnd-apple.pkpass`).
+5) Take all your files, along with `signature`, and zip them all. Rename the `.zip` file to `.pkpass`. Serve cold with the correct mimeType (`application/vnd-apple.pkpass`).
 
 ---
 
