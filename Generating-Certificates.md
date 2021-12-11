@@ -1,6 +1,4 @@
-So, here I'll try to concentrate all the knowledge about generating certificates for a correct Pass generation, that have been accumulated in discussions, issues, and from several people using passkit-generator!
-
-> Please note that step-by-step instructions might become inexact. If so, open a thread in issues and I'll try to fix it.
+So, here I'll try to concentrate all the knowledge about generating certificates and signature for a correct Pass generation, that have been accumulated in discussions, issues, and from several people using passkit-generator!
 
 ## Prerequisites
 
