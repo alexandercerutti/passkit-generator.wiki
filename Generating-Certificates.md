@@ -1,4 +1,4 @@
-So, here I'll try to concentrate all my knowledge about generating certificates for a correct Pass generation.
+So, here I'll try to concentrate all the knowledge about generating certificates for a correct Pass generation, that have been accumulated in discussions, issues, and from several people using passkit-generator!
 
 > Please note that step-by-step instructions might become inexact. If so, open a thread in issues and I'll try to fix it.
 
@@ -151,6 +151,36 @@ By running these two commands on G2 and G6, you'll also be able to see that thos
 Since v2, passkit-generator is attempted to be kept out of out-of-scope things, like files downloading for example. Certificates handling (except for reading) is _definitely_ out of scope. Also, hardcoding the WWDR certificate, would mean that each WWDR certificate expiration or invalidation would correspond to a forced release of a major version of passkit-generator, even without an API change. The best case is the natural expiration, which should happen on 07 Feb 2023 - then nothing else because each WWDR Certificate _should_ last about 10 years.
 
 Try to imagine, one day (like in a year or in 10 years), in which I won't maintain this package actively anymore: an expired certificate might mean that this package might become wasted and all the knowledge in the wiki with it, due to forks. I definitely don't want this all to get wasted. I hope you'll understand my point of view.
+
+### Do I really need passkit-generator to create Apple Wallet passes?
+
+Of course, not! Passkit-generator is just a library to aims to make it easier to generate them.
+
+The generic flow is the following:
+
+1) Fill all the data in `pass.json`, along with your signing information (like `passTypeIdentifier` and `teamIdentifier`)
+2) Add all the needed assets for your pass type in your model
+3) Generate all the SHA-1 string for each of your files and add them in a new file `manifest.json`, in an object with file's path (like `en.lproj/thumbnail.png`) as key and SHA-1 as value. This can be done through the following command:
+
+    ```sh
+    $ openssl sha1 pass.json
+    # Output: SHA1(pass.json)= 827ddc06b176aa61f22e8773b7360854e3758b8a
+    # You care of just the second part
+    ```
+
+    To make it easy, I've created a bash script that automatically creates manifest.json file with a valid json in it, by finding all the files (also in all sub directories), calculating the SHA-1 output like above, extracting the file path and the SHA-1 and adding final quotes at the end (and removing just the last one, for sake of simplicity).
+
+    ```sh
+    $ echo "{$(RESULT=""; for i in $(find . -type f); do RESULT+=$(openssl sha1 $i | sed -nE 's/SHA1\(.\/([a-z0-9.\/@]+)\)=\s+([a-zA-Z0-9]*)/\t\t"\1":"\2",/p'); done; echo $RESULT | sed -nE 's/(.*),/\1/p')}" >> manifest.json
+    ```
+
+4) Generate _a signature to zip them all_, by using manifest.json and your certificates, along with signerKey passphrase (if needed). **`signature` file must be named as-is.**
+
+    ```sh
+    $ openssl smime -binary -sign -certfile WWDR.pem -signer signerCert.pem -inkey signerKey.pem -in manifest.json -out signature -outform DER -passin pass:<signerKey passphrase>
+    ```
+
+5) Take all your files, along with `signature` and zip them all. Rename the `.zip` file to `.pkpass`. Serve cold with the correct mimeType (`application/vnd-apple.pkpass`).
 
 ---
 
