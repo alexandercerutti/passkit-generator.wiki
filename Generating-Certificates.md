@@ -116,6 +116,10 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 	```
 ---
 
+And you are done. 🎉 Now get back and try to create your first pass!
+
+---
+
 ## Understanding more about certificates
 
 As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error:
@@ -126,7 +130,7 @@ Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly, we can 
 
 When Apple issues the certificate (signerCert) following the upload of a Certificate Signing Request, the Certificate Authority (CA) that issues the certificate, has a specific key identifier.
 
-So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 match the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
+So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 matches the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
 
 ![](https://user-images.githubusercontent.com/5442545/140208865-75dae9d5-a690-4cef-b438-133ec4c6cb29.png)
 
@@ -179,7 +183,3 @@ The generic flow is the following:
     ```
 
 5) Take all your files, along with `signature`, and zip them all. Rename the `.zip` file to `.pkpass`. Serve cold with the correct mimeType (`application/vnd-apple.pkpass`).
-
----
-
-And you are done. 🎉 Now get back and try to create your first pass!
