@@ -4,7 +4,9 @@ So, here I'll try to concentrate all the knowledge about generating certificates
 
 To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose later in this document. Install it before going on.
 
-> Please note that using OpenSSL under Windows might require you additional configuration steps for certain actions.
+> Please note that using OpenSSL under Windows might require you to create a configuration file.
+>
+> You can load it by adding `-config <path/to/.cnf>` to the openssl commands you want to execute.
 
 **Optional**: create a folder `cert` to contain all the data we are going to generate/download.
 
@@ -63,21 +65,16 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. **This will be your signerKey**.
 
-	```sh
-        # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
-        # If you follow the passphrase way, you'll probably have to set a "-passin pass:<your-passphrase>"
-        # in the next commands and, once done, set it to passkit-generator at key `signerKeyPassphrase`.
+    ```sh
+    # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
+    # If you follow the passphrase way, you'll probably have to set a "-passin pass:<your-passphrase>"
+    # in the next commands and, once done, set it to passkit-generator at key `signerKeyPassphrase`.
 
-        $ openssl genrsa -out <your-key-name>.key 2048
-	```
+    $ openssl genrsa -out <your-key-name>.key 2048
+    ```
 
 6) Generate a CSR using your private key. Usually, the final file should have a `.csr` extension, but there is no difference: `.csr` is a ASN.1 Base64 encoded text. Therefore it can have any extension you want. You'll be prompted to insert a few information one per prompt. Continue reading.
 
-	> **Please note that to generate a Certificate Signing Request under OpenSSL for Windows, you'll need a configuration file or you'll fall into error.**
-	>
-	> You can load it by adding to the command above the flag `-config <path/to/.cnf>`
-	>
-	> Other functions might need a configuration file.
 
 	```sh
 	$ openssl req -new -key <your-key-name>.key -out request.certSigningRequest
@@ -122,21 +119,11 @@ And you are done. 🎉 Now get back and try to create your first pass!
 
 ## Understanding more about certificates
 
-As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error:
-
 > Invalid data error reading pass. The passTypeIdentifier or teamIdentifier provided may not match your certificate, or the certificate trust chain could not be verified
 
-Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly, we can proceed to analyze the concept of `certificate trust chain`.
+There might be several things going on here: your certificates are wrong. There are two things you can look at to understand where is the issue. You can use the following two commands to open a detailed description of your certificates:
 
-When Apple issues the certificate (signerCert) following the upload of a Certificate Signing Request, the Certificate Authority (CA) that issues the certificate, has a specific key identifier.
-
-So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 matches the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
-
-![](https://user-images.githubusercontent.com/5442545/140208865-75dae9d5-a690-4cef-b438-133ec4c6cb29.png)
-
-> Please note that there's nothing that can confirm this: this is a work made upon observation and no Apple Documentation is available about this.
-
-You can analyze the certificates by running this command:
+You can analyze the certificates by running this command. We'll be using them below.
 
 ```sh
 # for PEM certificates
@@ -145,6 +132,27 @@ $ openssl x509 -inform PEM -in <certificate>.pem -noout -text
 # for CER certificates
 $ openssl x509 -inform DER -in <certificate>.cer -noout -text
 ```
+
+### Which are my passTypeIdentifier and teamIdentifier?
+
+When handling several certificates (like I do when testing), you might incur into loading wrong certificates into passkit-generator or, at least, having mismatching `passTypeIdentifier` and `teamIdentifier`.
+
+Use the commands above to open your `signerCert` file. By looking at the same line, you can see the Subject. Compare `Pass Type ID` with `passTypeIdentifier` and `OU` (Organization Unit) with `teamIdentifier`.
+
+
+### WWDR Certificate
+
+As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error above.
+
+Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly (as explained before), we can proceed to analyze the concept of `certificate trust chain`.
+
+When Apple issues the certificate (signerCert) following the upload of a Certificate Signing Request, the Certificate Authority (CA) that issues the certificate, has a specific key identifier.
+
+So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 matches the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
+
+![](https://user-images.githubusercontent.com/5442545/140208865-75dae9d5-a690-4cef-b438-133ec4c6cb29.png)
+
+> Please note that there's nothing that can confirm this: this is a work made upon observation and no Apple Documentation is available about this.
 
 By running these two commands on G2 and G6, you'll also be able to see that those use an ECDSA Algorithm with, respectively, SHA-256 and SHA-384, so they are not compatible at all with Wallet.
 
