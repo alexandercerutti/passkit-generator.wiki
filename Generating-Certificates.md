@@ -140,6 +140,9 @@ When handling several certificates (like I do when testing), you might incur int
 Use the commands above to open your `signerCert` file. By looking at the same line, you can see the Subject. Compare `Pass Type ID` with `passTypeIdentifier` and `OU` (Organization Unit) with `teamIdentifier`.
 
 
+![immagine](https://user-images.githubusercontent.com/5442545/147756889-bdc4e6ae-a2df-494e-9087-1030e6b7bc2a.png)
+
+
 ### WWDR Certificate
 
 As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error above.
