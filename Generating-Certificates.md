@@ -133,15 +133,13 @@ $ openssl x509 -inform PEM -in <certificate>.pem -noout -text
 $ openssl x509 -inform DER -in <certificate>.cer -noout -text
 ```
 
-### Which are my passTypeIdentifier and teamIdentifier?
+### Which are the passTypeIdentifier and teamIdentifier am I using?
 
-When handling several certificates (like I do when testing), you might incur into loading wrong certificates into passkit-generator or, at least, having mismatching `passTypeIdentifier` and `teamIdentifier`.
+When handling several certificates (like I do when testing), you might incur into loading wrong certificates into passkit-generator or, at least, having mismatching `passTypeIdentifier` and `teamIdentifier` between `pass.json` and the certificates.
 
-Use the commands above to open your `signerCert` file. By looking at the same line, you can see the Subject. Compare `Pass Type ID` with `passTypeIdentifier` and `OU` (Organization Unit) with `teamIdentifier`.
-
+Use the commands above to open your `signerCert` file. Look at the "Subject" line. Then compare `Pass Type ID` with `passTypeIdentifier` and `OU` (Organization Unit) with `teamIdentifier`.
 
 ![immagine](https://user-images.githubusercontent.com/5442545/147756889-bdc4e6ae-a2df-494e-9087-1030e6b7bc2a.png)
-
 
 ### WWDR Certificate
 
