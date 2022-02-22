@@ -18,7 +18,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 - Signer Certificate Key (Developer)
 - WWDR (Apple WorldWide Developer Relations) G1 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
 
-> Please note that Apple Wallet allows and requires WWDR G1 Certificate and **is not compatible with others**. See below, after instructions, for more.
+> Please note that Apple Wallet allows and requires WWDR G1 or WWDR G4 Certificates, according to your signerCert, and **is not compatible with others**. See below, after instructions, for more.
 
 ## Ready? Set? Steps!
 
@@ -39,7 +39,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through the `Keychain Access.app`, you can follow [this guide created by Apple](https://help.apple.com/developer-account/#/devbfa00fef7) about the topic.
 Once done, you'll be able to download a certificate like `pass.cer`.
 
-6) Once downloaded the certificate in `.cer` format, open the downloaded certificate in macOS Keychain Access. Go in "Certificates" on the left and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
+6) Once downloaded the certificate in `.cer` format, open (import) the downloaded certificate in macOS Keychain Access. Filter for "Certificates" and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
 7) Open terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you didn't create the folder yet.
 
@@ -143,21 +143,28 @@ Use the commands above to open your `signerCert` file. Look at the "Subject" lin
 
 ### WWDR Certificate
 
-As said before, Apple Wallet accepts only WWDR Certificate G1. Using G2, G3, G5 and G6 will lead the validation to fail with the error above.
+As said before, Apple Wallet accepts only WWDR Certificate G1 or G4. Using G2, G3, G5, and G6 will lead the validation to fail with the error above.
+
+> G4 Certificate has been generated as new starting around 27 January 2022 and has an expiration date more distant than G1. G4 is suggested in terms of expiration and compatibility. See the [official expiration notice](https://developer.apple.com/it/support/expiration/) for more details.
+
+> According to community tests, issuing a pass using a `signerCert` issued with G4 but using WWDR G1 still works (but not vice-versa). It is advised to use the WWDR Certificate that matches the signerCert. You can use the Openssl command provided in an above paragraph to check the Organizational Unit (OU) of your signerCert's Issuer and match it with WWDR's Subject OU. Indicatively, a signerCert issued after 27 January 2022 should use WWDR G4.
 
 Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly (as explained before), we can proceed to analyze the concept of `certificate trust chain`.
 
 When Apple issues the certificate (signerCert) following the upload of a Certificate Signing Request, the Certificate Authority (CA) that issues the certificate, has a specific key identifier.
 
-So, we can compare our signerCert, G1, G3, and G5. As you can see in the extraction of data here below, **only G1 matches the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
+So, we can compare our signerCert, G1, G3, G4, and G5. As you can see in the extraction of data here below, **only G1 matches the `Subject Key Identifier`** (so, the identifier of what is being protected) **with our certificate's Authority Key**. So it might be possible that a check is performed by Apple Wallet when a pass is imported.
 
 ![](https://user-images.githubusercontent.com/5442545/140208865-75dae9d5-a690-4cef-b438-133ec4c6cb29.png)
 
 > Please note that there's nothing that can confirm this: this is a work made upon observation and no Apple Documentation is available about this.
+> Also, this reasoning does not explain how a signerCert issued with G4, can match a WWDR G1. Some details might be missing.
 
 By running these two commands on G2 and G6, you'll also be able to see that those use an ECDSA Algorithm with, respectively, SHA-256 and SHA-384, so they are not compatible at all with Wallet.
 
 ### Since the supported WWDR certificate is only one, why not hardcoding it inside passkit-generator?
+
+> This paragraph was valid when G1 was the only certificate available. It became invalid starting from 27 January 2022, when G4 has been released and started working along with G1 (up to Feb 2023).
 
 Since v2, passkit-generator is attempted to be kept out of out-of-scope things, like files downloading for example. Certificates handling (except for reading) is _definitely_ out of scope. Also, hardcoding the WWDR certificate, would mean that each WWDR certificate expiration or invalidation would correspond to a forced release of a major version of passkit-generator, even without an API change. The best case is the natural expiration, which should happen on 07 Feb 2023 - then nothing else because each WWDR Certificate _should_ last about 10 years.
 
