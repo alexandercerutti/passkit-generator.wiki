@@ -16,7 +16,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 
 - Signer Certificate (Developer)
 - Signer Certificate Key (Developer)
-- WWDR (Apple WorldWide Developer Relations) G1 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
+- WWDR (Apple WorldWide Developer Relations) G1/G4 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
 
 > Please note that Apple Wallet allows and requires WWDR G1 or WWDR G4 Certificates, according to your signerCert, and **is not compatible with others**. See below, after instructions, for more.
 
