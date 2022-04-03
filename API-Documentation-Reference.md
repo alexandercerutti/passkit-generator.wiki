@@ -182,7 +182,7 @@ This method allows later additions of files to your pass. It has no filters abou
 In these cases, `addBuffer` will perform additional checks and might not add the file as-is or at all.
 
 -   `pass.json` will be parsed and merged with current props **only if not already available**. Otherwise, it gets ignored. In case of merging, it might overwrite props you set first, through constructor or methods;
--   personalization.json will be parsed, validated, and then added (only if valid);
+-   `personalization.json` will be parsed, validated, and then added (only if valid);
 -   `\<lang\>.lproj/pass.strings` will be parsed and, if valid, will be merged within the current translations;
 -   `manifest` will be ignored;
 -   `signature` will be ignored;
@@ -512,11 +512,17 @@ Throws if pass is frozen due to a previous export or if parameter validation fai
 
 #### Personalization / Reward Enrollment passes
 
-Personalization (or [Reward Enrollment](https://apple.co/2YkS12N) passes) is supported only if `personalization.json` is available and has it's a valid json file with valid (recognized) props, `personalizationLogo@XX.png` (where 'XX' => x2, x3) is available, and if NFC is setted.
+Personalization (or [Reward Enrollment](https://apple.co/2YkS12N) passes) is supported only if:
 
-If these conditions are not met, the personalization will get removed from the output pass or not be accepted as an input file.
+- `personalization.json` is available and it is a valid json file with valid props;
+- `personalizationLogo@XX.png` (where 'XX' => x2, x3) is available;
+- NFC is set;
 
-> _Notice_: **There was no way I could test this feature on any real pass 'cause Apple would never give me an encryptionKey for NFC. Also, I don't have an NFC reader. If you need it and this won't work, feel free to contact me and we will investigate together 😄**
+If these conditions are not met, personalization files will get removed from the output pass or not be accepted as an input file.
+
+> _Notice_: There is **no way** I could test this feature on any real pass 'cause Apple **would never give me an encryptionKey for NFC**. Also, I don't have an NFC reader. If you need it and this won't work, feel free to contact me and we will investigate together 😄
+>
+> The opposite is valid as well: if you try to use it and it works, feel free to report it to me, so this warning can be removed
 
 <br><br>
 
