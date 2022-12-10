@@ -63,7 +63,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 ---
 
-5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. **This will be your signerKey**.
+5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. **This will be your signerKey**. Having it as `.key` or `.pem` doesn't make any difference: it is still a PEM.
 
     ```sh
     # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
