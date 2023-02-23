@@ -16,9 +16,9 @@ To generate successfully a Pass, we'll need to obtain three elements:
 
 - Signer Certificate (Developer)
 - Signer Certificate Key (Developer)
-- WWDR (Apple WorldWide Developer Relations) G1/G4 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
+- WWDR (Apple WorldWide Developer Relations) G4 Certificate ([visit Apple PKI Portal to download it](https://www.apple.com/certificateauthority/))
 
-> Please note that Apple Wallet allows and requires WWDR G1 or WWDR G4 Certificates, according to your signerCert, and **is not compatible with others**. See below, after instructions, for more.
+> If you are using G1, please note that [it expired on 07 February 2023](https://developer.apple.com/it/support/expiration/) and you need to download and execute the steps again for WWDR G4.
 
 ## Ready? Set? Steps!
 
@@ -143,11 +143,7 @@ Use the commands above to open your `signerCert` file. Look at the "Subject" lin
 
 ### WWDR Certificate
 
-As said before, Apple Wallet accepts only WWDR Certificate G1 or G4. Using G2, G3, G5, and G6 will lead the validation to fail with the error above.
-
-> G4 Certificate has been generated as new starting around 27 January 2022 and has an expiration date more distant than G1. G4 is suggested in terms of expiration and compatibility. See the [official expiration notice](https://developer.apple.com/it/support/expiration/) for more details.
-
-> According to community tests, issuing a pass using a `signerCert` issued with G4 but using WWDR G1 still works (but not vice-versa). It is advised to use the WWDR Certificate that matches the signerCert. You can use the Openssl command provided in an above paragraph to check the Organizational Unit (OU) of your signerCert's Issuer and match it with WWDR's Subject OU. Indicatively, a signerCert issued after 27 January 2022 should use WWDR G4.
+As said before, Apple Wallet accepts only WWDR Certificate G4. Using G2, G3, G5, and G6 will lead the validation to fail with the error above.
 
 Assuming that `passTypeIdentifier` and `teamIdentifier` match correctly (as explained before), we can proceed to analyze the concept of `certificate trust chain`.
 
@@ -159,6 +155,8 @@ So, we can compare our signerCert, G1, G3, G4, and G5. As you can see in the ext
 
 > Please note that there's nothing that can confirm this: this is a work made upon observation and no Apple Documentation is available about this.
 > Also, this reasoning does not explain how a signerCert issued with G4, can match a WWDR G1. Some details might be missing.
+
+> Even if this screenshot has been done with G1, the reasoning is still valid for G4
 
 By running these two commands on G2 and G6, you'll also be able to see that those use an ECDSA Algorithm with, respectively, SHA-256 and SHA-384, so they are not compatible at all with Wallet.
 
