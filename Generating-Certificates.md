@@ -67,13 +67,13 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
     ```sh
     # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
-    # If you follow the passphrase way, you'll probably have to set a "-passin pass:<your-passphrase>"
-    # in the next commands and, once done, set it to passkit-generator at key `signerKeyPassphrase`.
+    # If you follow the passphrase way, you'll have to set a "-passin pass:<your-passphrase>" (or insert it manually)
+    # in the next commands and, once done, set it to passkit-generator at `signerKeyPassphrase`.
 
     $ openssl genrsa -out <your-key-name>.key 2048
     ```
 
-6) Generate a CSR using your private key. Usually, the final file should have a `.csr` extension, but there is no difference: `.csr` is a ASN.1 Base64 encoded text. Therefore it can have any extension you want. You'll be prompted to insert a few information one per prompt. Continue reading.
+6) Generate a CSR using your private key. Usually, the final file should have a `.csr` extension, but there is no difference: `.csr` is an ASN.1 Base64 encoded text. Therefore it can have any extension you want. You'll be prompted to insert a few pieces of information one per prompt. Continue reading.
 
 
 	```sh
@@ -94,6 +94,24 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 	>```sh
 	># Optional, just for curious people, like George, even if it's a monkey.
 	>$ openssl asn1parse -i -in request.certSigningRequest
+	>```
+
+	> You can also provide this information without manually prompting them, by providing an OpenSSL configuration file through `-config file.cnf`. Here below an example. You can also set your `signerKey` password here, if you have one, through the field `input_password`.
+	>
+	> ```
+	> [req]
+	> input_password      = 12346
+	> prompt = no
+	> distinguished_name  = cert_req
+	> 
+	> [cert_req]
+	> commonName             = Apple Worldwide Developer Relations Certification Authority
+	> countryName            = US
+	> stateOrProvinceName    = United States
+	> localityName           = EMPTY
+	> organizationName       = Apple Inc
+	> organizationalUnitName = IT
+	> emailAddress           = whocares@ido.not
 	>```
 
 7) Take the generated file `request.certSigningRequest` and upload it to the provisioning portal at step 4. Once processed, you'll be able to download a certificate like `pass.cer`
