@@ -36,7 +36,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 
 ---
 
-5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through the `Keychain Access.app`, you can follow [this guide created by Apple](https://help.apple.com/developer-account/#/devbfa00fef7) about the topic.
+5) You can now follow the instructions, like providing the Certificate Signing Request required. To generate a Certificate Signing Request (CSR) through the `Keychain Access.app`, you can follow [this guide created by Apple](https://developer.apple.com/help/account/create-certificates/create-a-certificate-signing-request) about the topic.
 Once done, you'll be able to download a certificate like `pass.cer`.
 
 6) Once downloaded the certificate in `.cer` format, open (import) the downloaded certificate in macOS Keychain Access. Filter for "Certificates" and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
