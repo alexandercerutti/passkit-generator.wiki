@@ -58,6 +58,14 @@ What I suggest you, is filtering the logs for `passkit` keyword and *only then* 
 
 Logs will be presented in the following way: App that tried to open the Pass, followed by a message and, if available, an error. Usually, the errors are very clear to debug what's going on. Sometimes they might be more cryptic to understand and might be a signal of something very wrong happening. You can read [an issue #82's comment](https://github.com/alexandercerutti/passkit-generator/issues/82#issuecomment-934312677) as example.
 
+#### PKZipArchiver error
+
+> PKZipArchiver: archive_entry with no path after sanitization encountered.
+
+This error might appear when a PKPass is generated but it is not well-formed for several reasons. It might happen when the `.pkpass` file (zip file) gets written or exported, especially on AWS / serverless. We don't know yet the reason this happens but comparing two zips, one created through serverless and one created through a self-hosted application might be different.
+
+A fix could be of forcing the format of the served `.pkpass` file to be encoded as a base64 string like it is done in the [serverless example](https://github.com/alexandercerutti/passkit-generator/blob/master/examples/serverless/src/shared.ts#L188-L202).
+
 ___
 
 Do you still have problems or not understand something? Feel free to open an issue topic, and I and the community will be happy to help you! 😉
