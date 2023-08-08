@@ -2,11 +2,11 @@ So, here I'll try to concentrate all the knowledge about generating certificates
 
 ## Prerequisites
 
-To achieve our goal, we'll need to install OpenSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose later in this document. Install it before going on.
+To achieve our goal, we'll need to install OpenSSL/LibreSSL in our CLI. We'll be using it partially or entirely, based on the flow you'll choose later in this document. Install it before going on.
 
 > Please note that using OpenSSL under Windows might require you to create a configuration file.
 >
-> You can load it by adding `-config <path/to/.cnf>` to the openssl commands you want to execute.
+> You can load it by adding `-config <path/to/.cnf>` to the OpenSSL commands you want to execute.
 
 **Optional**: create a folder `cert` to contain all the data we are going to generate/download.
 
@@ -28,7 +28,7 @@ To generate successfully a Pass, we'll need to obtain three elements:
 
 3) [In the list of your passTypeIds](https://developer.apple.com/account/resources/identifiers/list/passTypeId) (filter), click on your new pass id to edit it.
 
-4) Click on "Create Certificate". **From now, the instructions will split and you'll have to follow your way between the two below**
+4) Click on "Create Certificate". **From now on, the instructions will split and you'll have to follow your way between the two below**
 
 ---
 
@@ -41,7 +41,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 6) Once downloaded the certificate in `.cer` format, open (import) the downloaded certificate in macOS Keychain Access. Filter for "Certificates" and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
-7) Open terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you didn't create the folder yet.
+7) Open the terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you haven't created the folder yet.
 
     ```sh
     # Creating and changing dir
@@ -66,7 +66,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 5) To provide Apple with the required Certificate Signing Request, we'll have first to generate a private key. **This will be your signerKey**. Having it as `.key` or `.pem` doesn't make any difference: it is still a PEM.
 
     ```sh
-    # If you want to set it a passphrase, add "-passout pass:<your-passphrase>" before "2048".
+    # If you want to set it as a passphrase, add "-passout pass:<your-passphrase>" before "2048".
     # If you follow the passphrase way, you'll have to set a "-passin pass:<your-passphrase>" (or insert it manually)
     # in the next commands and, once done, set it to passkit-generator at `signerKeyPassphrase`.
 
@@ -82,7 +82,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 	In the required information, you'll have to insert Apple CA's information, like below (those among \*\*asterisks\*\*). If none, press Enter to skip. After the email address, you won't need any further information. So press Enter until you won't finish.
 
-	    Country Name (2 letter code) [AU]: **US**
+	    Country Name (2-letter code) [AU]: **US**
 	    State or Province Name [Some-State]: **United States**
 	    Locality Name []:
 	    Organization Name [Internet Widgits Pty Ltd]: **Apple Inc.**
@@ -151,9 +151,9 @@ $ openssl x509 -inform PEM -in <certificate>.pem -noout -text
 $ openssl x509 -inform DER -in <certificate>.cer -noout -text
 ```
 
-### Which are the passTypeIdentifier and teamIdentifier am I using?
+### Which passTypeIdentifier and teamIdentifier am I using?
 
-When handling several certificates (like I do when testing), you might incur into loading wrong certificates into passkit-generator or, at least, having mismatching `passTypeIdentifier` and `teamIdentifier` between `pass.json` and the certificates.
+When handling several certificates (like I do when testing), you might incur into loading the wrong certificates into passkit-generator or, at least, have mismatching `passTypeIdentifier` and `teamIdentifier` between `pass.json` and the certificates.
 
 Use the commands above to open your `signerCert` file. Look at the "Subject" line. Then compare `Pass Type ID` with `passTypeIdentifier` and `OU` (Organization Unit) with `teamIdentifier`.
 
@@ -180,9 +180,9 @@ By running these two commands on G2 and G6, you'll also be able to see that thos
 
 ### Since the supported WWDR certificate is only one, why not hardcoding it inside passkit-generator?
 
-> This paragraph was valid when G1 was the only certificate available. It became invalid starting from 27 January 2022, when G4 has been released and started working along with G1 (up to Feb 2023).
+> This paragraph was valid when G1 was the only certificate available. It became invalid starting from 27 January 2022, when G4 was released and started working along with G1 (up to Feb 2023).
 
-Since v2, passkit-generator is attempted to be kept out of out-of-scope things, like files downloading for example. Certificates handling (except for reading) is _definitely_ out of scope. Also, hardcoding the WWDR certificate, would mean that each WWDR certificate expiration or invalidation would correspond to a forced release of a major version of passkit-generator, even without an API change. The best case is the natural expiration, which should happen on 07 Feb 2023 - then nothing else because each WWDR Certificate _should_ last about 10 years.
+Since v2, passkit-generator is attempted to be kept out of out-of-scope things, like file downloading for example. Certificates handling (except for reading) is _definitely_ out of scope. Also, hardcoding the WWDR certificate would mean that each WWDR certificate expiration or invalidation would correspond to a forced release of a major version of passkit-generator, even without an API change. The best case is the natural expiration, which should happen on 07 Feb 2023 - then nothing else because each WWDR Certificate _should_ last about 10 years.
 
 Try to imagine, one day (like in a year or in 10 years), in which I won't maintain this package actively anymore: an expired certificate might mean that this package might become wasted and all the knowledge in the wiki with it, due to forks. I definitely don't want this all to get wasted. I hope you'll understand my point of view.
 
@@ -208,7 +208,7 @@ The generic flow is the following:
     $ echo "{$(RESULT=""; for i in $(find . -type f); do RESULT+=$(openssl sha1 $i | sed -nE 's/SHA1\(.\/([a-z0-9.\/@]+)\)=\s+([a-zA-Z0-9]*)/\t\t"\1":"\2",/p'); done; echo $RESULT | sed -nE 's/(.*),/\1/p')}" >> manifest.json
     ```
 
-4) Generate _a signature to zip them all_, by using manifest.json and your certificates, along with signerKey passphrase (if needed). **`signature` file must be named as-is.**
+4) Generate _a signature to zip them all_, by using manifest.json and your certificates, along with the signerKey passphrase (if needed). **`signature` file must be named as-is.**
 
     ```sh
     $ openssl smime -binary -sign -certfile WWDR.pem -signer signerCert.pem -inkey signerKey.pem -in manifest.json -out signature -outform DER -passin pass:<signerKey passphrase>
