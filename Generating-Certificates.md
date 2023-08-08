@@ -41,7 +41,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 6) Once downloaded the certificate in `.cer` format, open (import) the downloaded certificate in macOS Keychain Access. Filter for "Certificates" and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
-7) Open the terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you haven't created the folder yet.
+7) Open the terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you haven't created the folder yet. Please note that you might want to add the `-legacy` at the end of the command. Refer to the paragraph [OpenSSL change of P12 encryption algorithm](#openssl-change-of-p12-encryption-algorithm) for more details.
 
     ```sh
     # Creating and changing dir
@@ -134,6 +134,47 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 And you are done. 🎉 Now get back and try to create your first pass!
 
 ---
+
+## OpenSSL change of P12 encryption algorithm
+
+When using OpenSSL >v3.0.0, you might encounter an error while extracting the certificate and the signature from the P12 issued by Keychain Access:
+
+```
+Error outputting keys and certificates
+005E04F401000000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:341:Global default library context, Algorithm (RC2-40-CBC : 0), Properties ()
+```
+
+This issue is due to the change of the default algorithm used by OpenSSL [starting from v3.0.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#changes-between-111-and-300-7-sep-2021) (Sept 2021). Starting from this version, OpenSSL changed from _RC2-40-CBC_ (possibly along with others) to _AES-256-CBC_.
+
+To verify your OpenSSL/LibreSSL version, you can run this command:
+
+```sh
+$ openssl version -a
+```
+
+It should return something like one of these two:
+
+<img width="552" alt="immagine" src="https://github.com/alexandercerutti/passkit-generator/assets/5442545/de465aa6-51a6-4b24-836a-5ce01d7fbdcc">
+<img width="954" alt="immagine" src="https://github.com/alexandercerutti/passkit-generator/assets/5442545/837201b5-1f41-42bb-82c0-e8ba55d7606a">
+
+
+At the moment of writing, MacOS comes out with LibreSSL (an OpenSSL fork), which seems to not be affected by this change.
+This could be the reason why Keychain Access, on MacOS Ventura, still issues p12 with _RC2-40-CBC_.
+
+As we don't know if this behavior will ever change in the future, especially on LibreSSL, here's how you can recognize if your `.p12` uses the old (legacy) or the new algorithm.
+
+Run this command, by replacing the passphrase placeholder with the password you chose when exporting the P12.
+
+```
+$ openssl pkcs12 -in certificates.p12 -nocerts -nokeys -passin pass:<signerKey passphrase> -info -legacy
+```
+
+Here's a comparison between a `.p12` with the new algorithm (above) and a `.p12` with the old algorithm (below).
+
+<img width="702" alt="immagine" src="https://github.com/alexandercerutti/passkit-generator/assets/5442545/cedff348-83db-487c-8a0d-27be039b8b84">
+
+As you might have noticed, the way to read the `.p12` file encrypted with the old algorithm is to use the flag `-legacy`, which tells OpenSSL to use the legacy provider.
+
 
 ## Understanding more about certificates
 
