@@ -246,7 +246,7 @@ The generic flow is the following:
     To make it easy, I've created a bash script that automatically creates manifest.json file with a valid JSON in it, by finding all the files (also in all subdirectories), calculating the SHA-1 output like above, extracting the file path and the SHA-1, and adding the final comma at the end of each line (and removing just the last one).
 
     ```sh
-    $ echo "{$(RESULT=""; for i in $(find . -type f); do RESULT+=$(openssl sha1 $i | sed -nE 's/SHA1\(.\/([a-z0-9.\/@]+)\)=\s+([a-zA-Z0-9]*)/\t\t"\1":"\2",/p'); done; echo $RESULT | sed -nE 's/(.*),/\1/p')}" >> manifest.json
+    $ echo "{$(RESULT=""; for i in $(find * -type f); do RESULT+=$(openssl sha1 -binary $i | xxd -p | awk -v filename="$i" '{print "\"" filename "\":" "\"" $1 "\"," }'); done; echo $RESULT | sed -nE 's/(.*),/\1/p')}" >> manifest.json
     ```
 
 4) Generate _a signature to zip them all_, by using manifest.json and your certificates, along with the signerKey passphrase (if needed). **`signature` file must be named as-is.**
