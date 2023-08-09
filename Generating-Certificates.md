@@ -41,7 +41,7 @@ Once done, you'll be able to download a certificate like `pass.cer`.
 
 6) Once downloaded the certificate in `.cer` format, open (import) the downloaded certificate in macOS Keychain Access. Filter for "Certificates" and identify your imported certificate. Right-click on it and select `Export "\<certname\>"`. Choose a password (and write it down) and you will get a PKCS#12 file (`.p12`).
 
-7) Open the terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you haven't created the folder yet. Please note that you might want to add the `-legacy` at the end of the command. Refer to the paragraph [OpenSSL change of P12 encryption algorithm](#openssl-change-of-p12-encryption-algorithm) for more details.
+7) Open the terminal, place yourself where you want to save the files, and use the following OpenSSL commands, by changing the contents between angular brackets first. You'll have to choose a secret passphrase (and write it down) that you'll use also in the application. The first command assumes you haven't created the folder yet. **You might want** to add the `-legacy` flag at the end of the OpenSSL commands. Refer to the paragraph [OpenSSL change of P12 encryption algorithm](#openssl-change-of-p12-encryption-algorithm) for more details.
 
     ```sh
     # Creating and changing dir
@@ -137,14 +137,14 @@ And you are done. 🎉 Now get back and try to create your first pass!
 
 ## OpenSSL change of P12 encryption algorithm
 
-When using OpenSSL >v3.0.0, you might encounter an error while extracting the certificate and the signature from the P12 issued by Keychain Access:
+When using OpenSSL >v3.0.0, you might encounter an error while extracting the certificate and the signature from the PKCS#12 issued by Keychain Access:
 
 ```
 Error outputting keys and certificates
 005E04F401000000:error:0308010C:digital envelope routines:inner_evp_generic_fetch:unsupported:crypto/evp/evp_fetch.c:341:Global default library context, Algorithm (RC2-40-CBC : 0), Properties ()
 ```
 
-This issue is due to the change of the default algorithm used by OpenSSL [starting from v3.0.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#changes-between-111-and-300-7-sep-2021) (Sept 2021). Starting from this version, OpenSSL changed from _RC2-40-CBC_ (possibly along with others) to _AES-256-CBC_.
+This is due to an OpenSSL default algorithm change, [started from v3.0.0](https://github.com/openssl/openssl/blob/master/CHANGES.md#changes-between-111-and-300-7-sep-2021) (Sept 2021). Starting from this version, it changed from _RC2-40-CBC_ (possibly along with others) to _AES-256-CBC_.
 
 To verify your OpenSSL/LibreSSL version, you can run this command:
 
