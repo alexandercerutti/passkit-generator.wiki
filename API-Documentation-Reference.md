@@ -53,7 +53,7 @@ PKPass extends an internal class `Bundle`, which gives it some props. Only the e
 
 ---
 
-### Creating a pass from a different source, like...
+### Creating a pass from a different source...
 
 ---
 
@@ -63,11 +63,11 @@ A pass can be created through its constructor (creating from scratch) or from an
 PKPass.from(source: PKPass | PKPass.Template, props?: Schemas.OverridableProps): Promise<typeof PKPass>;
 ```
 
-Throws if pass source is not valid.
+Throws if the pass source is not valid.
 
 In both cases, additional props can be passed as the second parameter through an object.
 
-Here below you can see a few example functions that will be used in the following ways to use `PKPass.from`.
+Below you can see a few example functions that will be used in the following ways to use `PKPass.from`.
 
 ```typescript
 function getAdditionalPropsForThisPassSomehow() {
