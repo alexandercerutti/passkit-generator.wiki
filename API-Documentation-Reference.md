@@ -619,7 +619,7 @@ Creates a buffer of the zipped pass. This is useful when passkit-generator is us
 
 ```typescript
 const passBuffer = pass.getAsBuffer();
-doSomethingWithPassBuffer(Buffer);
+doSomethingWithPassBuffer(passBuffer);
 ```
 
 ---
@@ -638,7 +638,7 @@ Creates a stream for the zipped pass.
 
 ```typescript
 const passStream = pass.getAsStream();
-doSomethingWithPassStream(stream);
+doSomethingWithPassStream(passStream);
 ```
 
 ---
