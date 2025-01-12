@@ -451,6 +451,57 @@ pass.setLocations(
 <br>
 <hr>
 
+#### .setRelevantDates()
+
+```typescript
+pass.setRelevantDates(relevantEntries: RelevantDate[] | null): void;
+```
+
+**Returns**:
+
+`void`
+
+**Version**:
+
+`v3.3.0`
+
+**Description**:
+
+Starting from iOS 18, `relevantDate` has been deprecated in favor of `relevantDates`.
+This method allows setting it. A `RelevantDate` is an object containing one of these two structures:
+
+```js
+{
+    "startDate": "iso-date",
+    "endDate": "iso-date",
+}
+```
+
+or
+
+```js
+{
+    "relevantDate": "iso-date", // this is the same as deprecated `relevantDate` as a root property
+}
+```
+
+Structures can get mixed, but to unlock the new eventTicket layout `relevantDates` must be used.
+Furthermore, to allow using the event guide and live activies for eventTicket, the first structure must be used as using the second will make the device to fallback to classic notification.
+
+Pass `null` as the parameter to remove the value from props.
+If date parsing fails, an error will be thrown.
+
+Throws if pass is frozen due to a previous export.
+
+**Arguments**:
+
+| Key  | Type           | Description       | Optional | Default Value |
+| ---- | -------------- | ----------------- | -------- | :-----------: |
+| relevantEntries | RelevantDate[] \| `null` | The relevant dates | false    |       -       |
+
+<br>
+<hr>
+
 #### .setRelevantDate()
 
 ```typescript
@@ -463,7 +514,9 @@ pass.setRelevantDate(date: Date): void;
 
 **Description**:
 
-It sets the date of relevance to the passed argument.
+It sets the date of relevance to the passed argument to the iOS 18-deprecated property `relevantDate`.
+`.setRelevantDates` should be preferred when targeting only iOS 18. Both should be used otherwise.
+
 Pass `null` as the parameter to remove the value from props.
 If date parsing fails, an error will be thrown.
 
