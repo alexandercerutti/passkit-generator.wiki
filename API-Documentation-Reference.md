@@ -14,7 +14,11 @@ Some details:
 -   Keep this as it is always valid for the reference:
 
 ```javascript
+// CJS
 const { PKPass } = require("passkit-generator");
+
+// ESM
+import { PKPass } from "passkit-generator";
 ```
 
 ---
