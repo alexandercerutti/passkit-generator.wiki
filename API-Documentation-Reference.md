@@ -45,7 +45,7 @@ PKPass extends an internal class `Bundle`, which gives it some props. Only the e
 
 | Key                              | Type             | Description                                                                                                                     | Optional | Default Value |
 | -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | :------: | :-----------: |
-| buffers                          | object           | The initial files buffers to compose a pass. They must be in form `path: Buffer`. Set to empty object if none is available yet. |  false   |       -       |
+| buffers                          | object           | The initial files buffers to compose a pass. They must be in form `path: Buffer`. Set to empty object if none is available yet. Uses `.addBuffer` under the hood. Refer to it to understand how it works. |  false   |       -       |
 | certificates                     | object           | The certificates object.                                                                                                        |  false   |       -       |
 | certificates.wwdr                | string \| Buffer | The content of Apple WWDR certificate.                                                                                          |  false   |       -       |
 | certificates.signerCert          | string \| Buffer | The content of Developer certificate file.                                                                                      |  false   |       -       |
