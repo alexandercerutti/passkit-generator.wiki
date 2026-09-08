@@ -595,13 +595,34 @@ Please note that they are strictly and directly linked to the pass type property
 This means that **if pass type is not available, accessing them will throw an error**.
 Changing the type on runtime will clean all them up.
 
+> [!CAUTION]
+> Above defined (root) getters have been deprecated since v3.6.0 due to the requirements of starting supporting multiple pass types.
+>
+> To access, pushing, editing your PassFieldContents, use the getter `.types` and find your `PassType`. This class has the same getters as root, but compatible with different kinds.
+>
+> To keep retro-compatibility, the (root) getters reads the relative field of the first `PassType` accessible through `.types`.
+
 All the fields are linked together through a keys pool: each key must be unique among **all** the fields of the whole pass.
 
 Each getter will throw if pass is frozen due to a previous export, when a new element is attempted to be added to the related array.
 
 **Examples:**
 
-```javascript
+```typescript
+// Since v3.6.0
+
+const posterGenericPassType = new PassType("posterGeneric");
+
+// payload as below, in deprecated
+posterGenericPassType.headerFields.push({ ... });
+posterGenericPassType.primaryFields.pop();
+posterGenericPassType.auxiliaryFields.push(/*...*/);
+posterGenericPassType.secondaryFields.push(/*...*/);
+posterGenericPassType.backFields.push(/*...*/);
+
+pass.types.push(posterGenericPassType);
+
+// deprecated
 pass.headerFields.push(
 	{
 		key: "header1",
@@ -628,6 +649,12 @@ pass.backFields.push(/*...*/);
 
 #### .transitType (getter + setter)
 
+>[!CAUTION]
+> This property has been deprecated since v3.6.0. Use `.types` to access your Air BoardingPass, look for the correct `PassType` and access the `.transitType` getter and setter from there.
+>
+> To maintain the retro-compatibility, the getter automatically looks for the first `PassType` to be a `boardingPass` and accesses it.
+> The setter, looks for the first `PassType` to be a `boardingPass` and sets it. This also mean that if a `boardingPass` is not found, the method will throw an exception. This is valid for both getter and setter.
+
 ```typescript
 pass.transitType = "PKTransitTypeAir";
 ```
@@ -648,6 +675,19 @@ Pass exporting will throw an error if a boardingPass is exported without `transi
 Setter throws if pass is frozen due to a previous export, if an invalid pass type is invalid, or if current type is not a `boardingPass`.
 
 <br><br>
+
+---
+
+### PassType
+
+```ts
+const passType = new PassType("posterGeneric");
+pass.types.push(passType);
+```
+
+/**
+ * @TODO
+ */
 
 ---
 
@@ -803,6 +843,14 @@ It returns a new array made of languages keys (like `["en", "it"]`).
 
 #### .type (setter + getter)
 
+> [!CAUTION]
+> This API has been deprecated in v3.6.0.
+> Use `.types` getter (below) and the new `PassType` class to assign new types and fields.
+>
+> In order to maintain retro-compatibility without messing up pre-set fields and so on, the getter is now an alias for the first item of `.types`.
+>
+> Using it as a setter **replaces the whole content of `.types`**.
+
 ```typescript
 pass.type = "coupon";
 pass.type !== undefined;
@@ -828,6 +876,46 @@ pass.type = "storeCard";
 
 console.log(pass.primaryFields.length); // 0
 console.log("Pass type is", pass.type); // "Pass type is storeCard"
+```
+
+---
+
+#### .types (getter)
+
+> [!NOTE]
+> This API has been introduced in v3.6.0 and replaced the getter and setter `.type` as iOS 27 definitely breaks the requirement of having exclusively one type. It is meant to use with the new class `PassType`, which allows setting the `PassFields` and `PassFieldContent`.
+
+```typescript
+pass.types.push(
+    new PassType("posterGeneric")
+)
+```
+
+**Description**:
+
+Provides a way to access, add or remove a `PassType`. Beneath it is a normal array.
+When a pass type is set in an imported `pass.json` file, a new `PassType` is automatically created and assigned to this property.
+
+**Example**:
+
+```typescript
+const pass = new PKPass({ ... }, { ... }, { ... });
+
+const posterGenericType = pass.types.find(passType => passType.type === "posterGeneric");
+
+// Assuming a pass.json with a type inside has been added first and it has 5 valid primaryFields.
+console.log(posterGenericType.primaryFields.length); // 5
+
+pass.types.push(
+    new PassType("storeCard")
+);
+
+const storeCardType = pass.types.find(passType => passType.type === "storeCard");
+
+console.log(storeCardType.primaryFields.length); // 0
+
+// Removes them all, as a normal array.
+pass.types.length = 0;
 ```
 
 ---
