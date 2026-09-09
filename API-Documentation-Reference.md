@@ -680,14 +680,38 @@ Setter throws if pass is frozen due to a previous export, if an invalid pass typ
 
 ### PassType
 
+>[!NOTE]
+> Available since v3.6.0.
+
 ```ts
 const passType = new PassType("posterGeneric");
 pass.types.push(passType);
 ```
 
-/**
- * @TODO
- */
+**Description**:
+
+This class allows specifying a type for your pass.
+The reason behind that is because since `iOS 27` multiple types of passes are allowed, especially to issue passes compatible with legacy devices.
+
+This class requires a type among `boardingPass`, `eventTicket`, `generic`, `posterGeneric`, `storeCard`, `coupon` as initialization parameter.
+
+Then, it will expose the following getters:
+
+```js
+.headerFields
+.primaryFields
+.secondaryFields
+.auxiliaryFields
+.backFields
+.additionalInfoFields (`eventTicket` only)
+.footerFields (`posterGeneric` only)
+.transitType (setter + getter) (boardingPass only)
+```
+
+Each field getter returns a validated array against which each field pushed is validated.
+`.transitType` is available only for `boardingPass` and when the pass is not it, will throw an error.
+
+Each created `PassType` should be added to the `pass.types` getter, like in the example above.
 
 ---
 
